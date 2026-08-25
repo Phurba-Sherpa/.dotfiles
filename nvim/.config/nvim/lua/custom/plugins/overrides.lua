@@ -132,35 +132,28 @@ return {
         'json',
       }
 
-      vim.schedule(function() require('nvim-treesitter').install(filetypes) end)
+      -- Install parsers (only if missing)
+      require('nvim-treesitter').install(filetypes)
 
+      -- Start treesitter safely for supported filetypes
       vim.api.nvim_create_autocmd('FileType', {
         pattern = filetypes,
-        callback = function() vim.treesitter.start() end,
+        callback = function(args) pcall(vim.treesitter.start, args.buf) end,
       })
     end,
   },
   { 'folke/tokyonight.nvim', enabled = false },
-  -- {
-  --   'projekt0n/github-nvim-theme',
-  --   name = 'github-theme',
-  --   lazy = false, -- make sure we load this during startup if it is your main colorscheme
-  --   priority = 1000, -- make sure to load this before all the other start plugins
-  --   config = function()
-  --     require('github-theme').setup {
-  --       -- ...
-  --     }
-  --
-  --     vim.cmd 'colorscheme github_dark_default'
-  --   end,
-  -- },
   {
-    'RRethy/nvim-base16',
-    lazy = false, -- Load immediately so your UI doesn't flash
-    priority = 1000,
+    'projekt0n/github-nvim-theme',
+    name = 'github-theme',
+    lazy = false, -- make sure we load this during startup if it is your main colorscheme
+    priority = 1000, -- make sure to load this before all the other start plugins
     config = function()
-      -- Set the specific Gruvbox variant
-      vim.cmd.colorscheme 'base16-gruvbox-dark-hard'
+      require('github-theme').setup {
+        -- ...
+      }
+
+      vim.cmd 'colorscheme github_dark_default'
     end,
   },
 }
