@@ -11,29 +11,31 @@ Run as your normal user. Install packages first, before switching shells.
 
 ```sh
 sudo apt update
-sudo apt install git stow sway swaybg swaylock waybar wofi alacritty xwayland \
-  brightnessctl network-manager-applet wireplumber pipewire-pulse dbus-user-session \
-  xdg-desktop-portal-wlr grimshot grim slurp wl-clipboard fonts-jetbrains-mono \
-  tmux xclip zsh fzf bat eza imv ripgrep fd-find build-essential curl unzip
+sudo apt install git
 git clone https://github.com/Phurba-Sherpa/.dotfiles.git "$HOME/.dotfiles"
 cd "$HOME/.dotfiles"
+xargs -a packages/tools.txt sudo apt install
+xargs -a packages/desktop.txt sudo apt install
 ./install.sh
 ```
+
+For just the preferred CLI tools, install only [tools.txt](packages/tools.txt).
+See the [tool inventory](packages/README.md) for Ubuntu command names.
 
 GNU Stow previews conflicts first. If it reports existing files, move only the conflicting
 files to a private backup, then rerun. Keep the checkout in place because the links point into it.
 The installer also creates ~/Pictures for screenshots. It leaves Git identity, login shell
 and existing system services alone.
 
-- Install [Neovim](https://github.com/neovim/neovim/releases) (current machine uses 0.12.4),
-  the tree-sitter CLI and Node.js/npm for development tools. Open nvim, let Lazy bootstrap,
+- Install [Neovim](https://github.com/neovim/neovim/releases) (current machine uses 0.12.4).
+  Open nvim, let Lazy bootstrap,
   run `:Lazy restore` for the tracked lockfile, then `:checkhealth`.
 - Install [Yazi](https://yazi-rs.github.io/docs/installation/) separately for the y alias.
   This machine uses the upstream APT repository. The image opener needs imv.
 - For the simple prompt, clone Oh My Zsh with
   `git clone https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh`.
   Run `chsh -s "$(command -v zsh)"` to make Zsh the login shell.
-  NVM, Cargo, Angular CLI and OpenCode are optional. Keep private PATH additions in ~/.zshrc.local.
+  Keep private PATH additions in ~/.zshrc.local.
 - To match Git preferences run `git config --global core.editor nvim` and
   `git config --global core.pager 'less -FRX'`. Set user.name and user.email separately.
 - Restore Monaco from your own copy into ~/.local/share/fonts and run `fc-cache -f`,

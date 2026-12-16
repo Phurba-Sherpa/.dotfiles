@@ -1,0 +1,14 @@
+bat
+curl
+eza
+fd-find
+ffmpeg
+fzf
+gh
+git
+jq
+ripgrep
+tmux
+tree
+tree-sitter-cli
+wl-clipboard
