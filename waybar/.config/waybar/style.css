@@ -1,0 +1,71 @@
+@define-color base #1e1e2e;
+@define-color crust #11111b;
+@define-color text #cdd6f4;
+@define-color subtext #a6adc8;
+@define-color surface #313244;
+@define-color overlay #6c7086;
+@define-color mauve #cba6f7;
+@define-color red #f38ba8;
+
+* {
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+
+    font-family: "JetBrains Mono";
+    font-size: 13px;
+    font-weight: 500;
+}
+
+window#waybar {
+    background: @base;
+    color: @text;
+    min-height: 30px;
+}
+
+#workspaces {
+    margin: 0;
+    padding: 0;
+}
+
+#workspaces button {
+    padding: 0 9px;
+    color: @subtext;
+    background: transparent;
+}
+
+#workspaces button.empty {
+    color: @overlay;
+}
+
+#workspaces button.visible {
+    color: @text;
+}
+
+#workspaces button.focused {
+    color: @crust;
+    background: @mauve;
+}
+
+#workspaces button.urgent {
+    color: @crust;
+    background: @red;
+}
+
+#window {
+    padding: 0 12px;
+    color: @text;
+}
+
+#pulseaudio,
+#battery,
+#memory,
+#cpu,
+#network,
+#clock {
+    padding: 0 9px;
+}
+
+#clock {
+    color: @mauve;
+}

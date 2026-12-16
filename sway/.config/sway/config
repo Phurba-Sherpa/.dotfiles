@@ -1,0 +1,301 @@
+# ============================================================
+# Phurba's Sway configuration
+# Migrated from the old i3 configuration
+# ============================================================
+
+set $mod Mod1
+
+# ------------------------------------------------------------
+# Environment
+# ------------------------------------------------------------
+
+xwayland enable
+
+# ------------------------------------------------------------
+# Input
+# ------------------------------------------------------------
+
+# Old i3 config:
+#   xinput set-prop ... "libinput Tapping Enabled" 1
+#
+# Wayland/Sway equivalent:
+input type:touchpad {
+    tap enabled
+}
+
+# Old:
+#   setxkbmap -option caps:escape
+#
+# Wayland/Sway equivalent:
+#input type:keyboard {
+#    xkb_options caps:escape
+#}
+
+# ------------------------------------------------------------
+# Appearance
+# ------------------------------------------------------------
+
+default_orientation horizontal
+default_border pixel 1
+
+output * bg #1e1e2e solid_color
+font pango:JetBrains Mono 12
+
+# ------------------------------------------------------------
+# Applications
+# ------------------------------------------------------------
+
+set $terminal alacritty
+set $menu wofi --show drun --insensitive
+
+# ------------------------------------------------------------
+# Startup
+# ------------------------------------------------------------
+
+# Waybar replaces the old Polybar setup.
+exec waybar
+
+# NetworkManager tray applet.
+exec nm-applet
+
+# Export the Sway/Wayland environment to systemd/dbus.
+exec dbus-update-activation-environment --systemd \
+    WAYLAND_DISPLAY \
+    SWAYSOCK \
+    XDG_CURRENT_DESKTOP=sway \
+    XDG_SESSION_DESKTOP=sway \
+    XDG_SESSION_TYPE=wayland
+
+assign [app_id="buzz-desktop"] workspace "B"
+assign [app_id="whatsapp"] workspace "W"
+assign [app_id="postman"] workspace "P"
+
+bindsym Mod1+b workspace "B"
+bindsym Mod1+w workspace "W"
+bindsym Mod1+p workspace "P"
+bindsym Mod1+d workspace "D"
+bindsym Mod1+Shift+p move container to workspace "P"
+bindsym Mod1+Shift+b move container to workspace "B"
+bindsym Mod1+Shift+w move container to workspace "W"
+bindsym Mod1+Shift+d move container to workspace "D"
+
+# ------------------------------------------------------------
+# Screenshots
+# ------------------------------------------------------------
+
+# Full screen
+bindsym Print exec grimshot save screen ~/Pictures/$(date +'%Y-%m-%d_%H-%M-%S').png
+
+# Select region
+bindsym Shift+Print exec grimshot save area ~/Pictures/$(date +'%Y-%m-%d_%H-%M-%S').png
+
+# Full screen -> clipboard
+bindsym Ctrl+Print exec grimshot copy screen
+
+# Selected area -> clipboard
+bindsym Ctrl+Shift+Print exec grimshot copy area
+
+# ------------------------------------------------------------
+# Lock
+# ------------------------------------------------------------
+
+bindsym $mod+x exec swaylock -f -c 11111b
+
+# ------------------------------------------------------------
+# Terminal
+# ------------------------------------------------------------
+
+bindsym $mod+Return exec $terminal
+
+# ------------------------------------------------------------
+# Kill / launcher
+# ------------------------------------------------------------
+
+bindsym $mod+Shift+q kill
+bindsym $mod+space exec $menu
+
+# ------------------------------------------------------------
+# Focus
+# ------------------------------------------------------------
+
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# ------------------------------------------------------------
+# Move
+# ------------------------------------------------------------
+
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# ------------------------------------------------------------
+# Layout
+# ------------------------------------------------------------
+
+bindsym $mod+f fullscreen toggle
+
+bindsym $mod+s layout stacking
+#bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+
+bindsym $mod+Shift+space floating toggle
+
+bindsym $mod+a focus parent
+
+# ------------------------------------------------------------
+# Workspaces
+# ------------------------------------------------------------
+
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "10"
+
+
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+bindsym $mod+0 workspace number $ws10
+
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9
+bindsym $mod+Shift+0 move container to workspace number $ws10
+
+# ------------------------------------------------------------
+# Reload / restart / exit
+# ------------------------------------------------------------
+
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r reload
+bindsym $mod+Shift+e exec swaynag -t warning \
+    -m 'Exit Sway?' \
+    -B 'Yes' 'swaymsg exit'
+
+# ------------------------------------------------------------
+# Resize
+# ------------------------------------------------------------
+
+mode "resize" {
+    bindsym j resize shrink width 10 px
+    bindsym k resize grow height 10 px
+    bindsym l resize shrink height 10 px
+    bindsym semicolon resize grow width 10 px
+
+    bindsym Left resize shrink width 10 px
+    bindsym Down resize grow height 10 px
+    bindsym Up resize shrink height 10 px
+    bindsym Right resize grow width 10 px
+
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+    bindsym $mod+r mode "default"
+}
+
+bindsym $mod+r mode "resize"
+
+# ------------------------------------------------------------
+# Bar
+# ------------------------------------------------------------
+
+bindsym $mod+i exec pkill -USR2 waybar
+
+# ------------------------------------------------------------
+# Audio
+# ------------------------------------------------------------
+
+bindsym XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+
+bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+
+# ------------------------------------------------------------
+# Brightness
+# ------------------------------------------------------------
+
+bindsym XF86MonBrightnessUp exec brightnessctl set +5%
+bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
+
+# ------------------------------------------------------------
+# Voice recording
+# ------------------------------------------------------------
+
+bindsym --no-repeat $mod+t exec voxtype record start
+bindsym --release $mod+t exec voxtype record stop
+
+# ------------------------------------------------------------
+# Catppuccin colors from old i3 config
+# ------------------------------------------------------------
+
+set $rosewater #f5e0dc
+set $flamingo #f2cdcd
+set $pink #f5c2e7
+set $mauve #cba6f7
+set $red #f38ba8
+set $maroon #eba0ac
+set $peach #fab387
+set $yellow #f9e2af
+set $green #a6e3a1
+set $teal #94e2d5
+set $sky #89dceb
+set $sapphire #74c7ec
+set $blue #89b4fa
+set $lavender #b4befe
+
+set $text #cdd6f4
+set $subtext1 #bac2de
+set $subtext0 #a6adc8
+
+set $overlay2 #9399b2
+set $overlay1 #7f849c
+set $overlay0 #6c7086
+
+set $surface2 #585b70
+set $surface1 #45475a
+set $surface0 #313244
+
+set $base #1e1e2e
+set $mantle #181825
+set $crust #11111b
+
+client.focused          $mantle   $mauve     $mantle   $rosewater $mauve
+client.focused_inactive $overlay0 $base      $text     $rosewater $overlay0
+client.unfocused        $overlay0 $base      $text     $rosewater $overlay0
+client.urgent            $peach    $base      $peach    $overlay0  $peach
+client.placeholder      $overlay0 $base      $text     $overlay0  $overlay0
+client.background       $base
+
+# Optional machine-specific settings
+include ~/.config/sway-local.d/*.conf

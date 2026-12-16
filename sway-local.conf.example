@@ -1,0 +1,28 @@
+# Use your existing wallpaper if it exists.
+# Sway manages the wallpaper itself; feh is not needed.
+output * bg ~/bg/tanjiro-kamado-red.png fill
+
+workspace 1 output eDP-1
+workspace 2 output eDP-1
+workspace 3 output eDP-1
+workspace 4 output eDP-1
+workspace 5 output eDP-1
+workspace 6 output eDP-1
+workspace 7 output eDP-1
+workspace 8 output eDP-1
+workspace 9 output eDP-1
+workspace 10 output eDP-1
+workspace "D" output HDMI-A-1
+
+input "type:touch" {
+    events disabled
+}
+
+# disable track point
+input "2:10:TPPS/2_Elan_TrackPoint" {
+    events disabled
+}
+
+input "1267:12693:ELAN0676:00_04F3:3195_Touchpad" {
+    tap disabled
+}

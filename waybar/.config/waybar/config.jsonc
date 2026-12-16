@@ -1,0 +1,70 @@
+{
+    "layer": "bottom",
+    "position": "bottom",
+    "height": 30,
+    "spacing": 0,
+
+    "modules-left": [
+        "sway/workspaces",
+        "sway/window"
+    ],
+
+    "modules-center": [],
+
+    "modules-right": [
+        "pulseaudio",
+        "battery",
+        "memory",
+        "cpu",
+        "network",
+        "clock"
+    ],
+
+    "sway/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": false,
+        "format": "{name}"
+    },
+
+    "sway/window": {
+        "max-length": 60,
+        "format": "{}"
+    },
+
+    "pulseaudio": {
+        "format": "VOL {volume}%",
+        "format-muted": "VOL muted"
+    },
+
+    "battery": {
+        "format": "BAT {capacity}%",
+        "format-charging": "BAT {capacity}% ⚡",
+        "format-full": "BAT {capacity}%",
+        "states": {
+            "warning": 30,
+            "critical": 15
+        }
+    },
+
+    "memory": {
+        "interval": 2,
+        "format": "RAM {percentage}%"
+    },
+
+    "cpu": {
+        "interval": 2,
+        "format": "CPU {usage}%"
+    },
+
+    "network": {
+        "interval": 5,
+        "format-wifi": "WIFI {essid}",
+        "format-ethernet": "ETH {ifname}",
+        "format-disconnected": "NET offline"
+    },
+
+    "clock": {
+        "interval": 1,
+        "format": "{:%H:%M}"
+    }
+}

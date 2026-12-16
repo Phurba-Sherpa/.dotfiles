@@ -99,6 +99,7 @@ return {
       'rcarriga/nvim-dap-ui',
       'nvim-neotest/nvim-nio',
       'jay-babu/mason-nvim-dap.nvim',
+      'theHamsta/nvim-dap-virtual-text',
     },
     config = function()
       local dap = require 'dap'
@@ -121,6 +122,7 @@ return {
           args = {
             vim.fn.stdpath 'data' .. '/mason/packages/js-debug-adapter/js-debug/src/dapDebugServer.js',
             '${port}',
+            '::1',
           },
         },
       }
@@ -154,6 +156,7 @@ return {
       dap.listeners.before.attach.dapui_config = function() dapui.open() end
       dap.listeners.before.launch.dapui_config = function() dapui.open() end
 
+      require('nvim-dap-virtual-text').setup()
       -- Breakpoint sign
       vim.fn.sign_define('DapBreakpoint', {
         text = '●',

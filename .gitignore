@@ -1,7 +1,6 @@
 tags
 test.sh
 .luarc.json
-nvim
 
 spell/
 
@@ -12,3 +11,12 @@ spell/
 nvim-pack-lock.json
 
 .DS_Store
+
+/private-backups/
+*.log
+**/.config/cliamp/
+**/.config/gh/
+**/.config/sway-local.d/
+.zshrc.local
+.env
+.env.*
